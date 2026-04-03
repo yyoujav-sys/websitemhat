@@ -1,0 +1,22 @@
+CREATE TABLE `products` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`code` varchar(50) NOT NULL,
+	`name` text NOT NULL,
+	`monk` varchar(255),
+	`temple` varchar(255),
+	`type` varchar(255),
+	`material` varchar(255),
+	`province` varchar(255),
+	`year` varchar(10),
+	`category` varchar(100),
+	`image` text,
+	`lineUrl` varchar(500),
+	`isFeatured` int NOT NULL DEFAULT 0,
+	`isNew` int NOT NULL DEFAULT 0,
+	`isHotDeal` int NOT NULL DEFAULT 0,
+	`isPromotion` int NOT NULL DEFAULT 0,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `products_id` PRIMARY KEY(`id`),
+	CONSTRAINT `products_code_unique` UNIQUE(`code`)
+);

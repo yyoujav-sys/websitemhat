@@ -13,8 +13,9 @@ import OtherProducts from "./pages/OtherProducts";
 import ProductDetail from "./pages/ProductDetail";
 import CertifiedAmulets from "./pages/CertifiedAmulets";
 import About from "./pages/About";
-
+import Admin from "./pages/Admin";
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/products" component={Products} />
       <Route path="/certified-amulets" component={CertifiedAmulets} />
       <Route path="/about" component={About} />
+      <Route path="/admin" component={Admin} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
