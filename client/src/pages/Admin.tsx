@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Loader2, Plus, Trash2, Edit2 } from "lucide-react";
+import { Loader2, Plus, Trash2, Edit2, LogOut } from "lucide-react";
 import { useLocation } from "wouter";
 
+const ADMIN_PASSWORD = "Laline1812@";
+
 export default function Admin() {
-  const { user, isAuthenticated } = useAuth();
   const [location, navigate] = useLocation();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [password, setPassword] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingCode, setEditingCode] = useState<string | null>(null);
 
@@ -36,26 +38,45 @@ export default function Admin() {
     isPromotion: false,
   });
 
-  // Redirect if not authenticated or not admin
+  const handleLogin = () => {
+    if (password === ADMIN_PASSWORD) {
+      setIsAuthenticated(true);
+      setPassword("");
+    } else {
+      alert("รหัสผ่านไม่ถูกต้อง");
+      setPassword("");
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setPassword("");
+  };
+
+  // Login screen
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-[#f0e8d8] mb-4">กรุณา Login ก่อนเข้าหน้า Admin</p>
-          <Button className="btn-gold">ไปหน้า Login</Button>
-        </div>
-      </div>
-    );
-  }
-
-  if (user?.role !== "admin") {
-    return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-[#f0e8d8] mb-4">คุณไม่มีสิทธิ์เข้าหน้า Admin</p>
-          <Button onClick={() => navigate("/")} className="btn-gold">
-            กลับหน้าแรก
-          </Button>
+        <div className="bg-[#1a1a1a] border border-[#333] rounded-lg p-8 max-w-md w-full mx-4">
+          <h1 className="text-[#f0e8d8] text-2xl font-bold mb-6 text-center" style={{ fontFamily: "'Playfair Display', serif" }}>
+            Admin Dashboard
+          </h1>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-[#f0e8d8] text-sm mb-2">รหัสผ่าน</label>
+              <Input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                onKeyPress={(e) => e.key === "Enter" && handleLogin()}
+                className="bg-[#0a0a0a] border-[#333] text-[#f0e8d8]"
+                placeholder="กรุณากรอกรหัสผ่าน"
+              />
+            </div>
+            <Button onClick={handleLogin} className="w-full btn-gold">
+              เข้าสู่ระบบ
+            </Button>
+          </div>
         </div>
       </div>
     );
@@ -130,9 +151,14 @@ export default function Admin() {
           <h1 className="text-[#f0e8d8] text-3xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
             Admin Dashboard
           </h1>
-          <Button onClick={() => setIsDialogOpen(true)} className="btn-gold flex items-center gap-2">
-            <Plus className="w-4 h-4" /> เพิ่มสินค้า
-          </Button>
+          <div className="flex gap-3">
+            <Button onClick={() => setIsDialogOpen(true)} className="btn-gold flex items-center gap-2">
+              <Plus className="w-4 h-4" /> เพิ่มสินค้า
+            </Button>
+            <Button onClick={handleLogout} className="border border-[#c9a227] text-[#c9a227] hover:bg-[#c9a227]/10 flex items-center gap-2">
+              <LogOut className="w-4 h-4" /> ออกจากระบบ
+            </Button>
+          </div>
         </div>
 
         {isLoading ? (

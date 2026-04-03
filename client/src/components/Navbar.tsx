@@ -105,13 +105,6 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Admin Link */}
-          <Link href="/admin">
-            <span className="hidden md:inline-block px-3 py-2 text-xs font-semibold text-[#c9a227] hover:text-[#e8a020] transition-colors" style={{ fontFamily: "'Noto Sans Thai', sans-serif" }}>
-              Admin
-            </span>
-          </Link>
-
           {/* Mobile Menu Button */}
           <button
             className="md:hidden text-[#f0e8d8] p-2"

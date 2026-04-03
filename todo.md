@@ -40,7 +40,9 @@
 - [x] LINE URL field in product data
 
 ## Deployment
-- [ ] Set custom domain (เอ็มหัตถ์เทพ.com or mhaththep-amulet.com)
+- [x] Remove Manus OAuth system
+- [x] Add password protection for Admin Dashboard (Laline1812@)
+- [ ] Set custom domain (เอ็มหัตถ์เทพ.com)
 - [ ] Configure Cloud Name Server
 - [ ] Publish to production
 
